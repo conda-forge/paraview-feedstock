@@ -83,7 +83,9 @@ tests:
       - python -c "from paraview.simple import Xdmf3ReaderS"
       - pvpython --version
       - pvpython -c "import paraview.simple; from paraview import servermanager; assert servermanager.ProxyManager().GetPrototypeProxy('animation_writers', 'FFMPEG') is not None"
-      - paraview --version
+      - if: linux
+        then: QT_QPA_PLATFORM=offscreen paraview --version
+        else: paraview --version
       - if: unix
         then: python -c "from paraview.simple import VisItNek5000Reader"
 
