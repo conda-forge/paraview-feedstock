@@ -2,6 +2,11 @@
 :: remove -GL from CXXFLAGS
 set "CXXFLAGS=-MD"
 
+:: https://gitlab.kitware.com/paraview/paraview/-/work_items/23235
+set "CMAKE_ARGS=%CMAKE_ARGS% -DCMAKE_POLICY_DEFAULT_CMP0076=NEW"
+:: VisItBridge links visitcommon (defined in parent dir) with userenv on Windows, requires CMP0079=NEW
+set "CMAKE_ARGS=%CMAKE_ARGS% -DCMAKE_POLICY_DEFAULT_CMP0079=NEW"
+
 cmake %CMAKE_ARGS% -LAH -G"Ninja" ^
     -DCMAKE_INSTALL_LIBDIR="Library/lib" ^
     -DCMAKE_INSTALL_BINDIR="Library/bin" ^
@@ -18,6 +23,7 @@ cmake %CMAKE_ARGS% -LAH -G"Ninja" ^
     -DCGNS_LIBRARY="%LIBRARY_PREFIX%/lib/cgnsdll.lib" ^
     -DPARAVIEW_USE_EXTERNAL_VTK=ON ^
     -DPARAVIEW_ENABLE_WEB=ON ^
+    -DPARAVIEW_ENABLE_VISITBRIDGE=ON ^
     -DPARAVIEW_ENABLE_XDMF3=ON ^
     -DPARAVIEW_ENABLE_FFMPEG=ON ^
     -DPARAVIEW_ENABLE_EMBEDDED_DOCUMENTATION=OFF ^

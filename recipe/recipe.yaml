@@ -16,7 +16,7 @@ source:
     - absl.patch
 
 build:
-  number: 2
+  number: 3
 
 requirements:
   build:
@@ -86,8 +86,7 @@ tests:
       - if: linux
         then: QT_QPA_PLATFORM=offscreen paraview --version
         else: paraview --version
-      - if: unix
-        then: python -c "from paraview.simple import VisItNek5000Reader"
+      - python -c "from paraview.simple import VisItNek5000Reader"
 
 about:
   homepage: http://www.paraview.org
