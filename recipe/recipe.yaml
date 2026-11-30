@@ -83,9 +83,9 @@ tests:
       - python -c "from paraview.simple import Xdmf3ReaderS"
       - pvpython --version
       - pvpython -c "import paraview.simple; from paraview import servermanager; assert servermanager.ProxyManager().GetPrototypeProxy('animation_writers', 'FFMPEG') is not None"
-      - if: linux
+      - paraview --version
+      - if: unix
         then: python -c "from paraview.simple import VisItNek5000Reader"
-        else: paraview --version
 
 about:
   homepage: http://www.paraview.org
